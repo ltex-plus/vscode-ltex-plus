@@ -3294,7 +3294,7 @@
 	},
 	"dependencies": {
 		"extract-zip": "2.0.1",
-		"semver": "7.8.5",
+		"semver": "7.8.6",
 		"tar": "7.5.22",
 		"vscode-languageclient": "11.0.0",
 		"vscode-languageserver-protocol": "3.18.5"
