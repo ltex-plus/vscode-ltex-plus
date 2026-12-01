@@ -27,7 +27,7 @@ jobs:
       - id: "check_latest_commit"
         name: "Check if there were any commits in the last 48 hours for vscode-ltex-plus"
         run: echo 'NEW_COMMIT='$(test -n "$(git log --format=%H --since='48 hours ago')" && echo 'true' || echo 'false') >> $GITHUB_OUTPUT
-      
+
       - name: "Checkout Repository"
         uses: "actions/checkout@v7"
         with:
@@ -67,10 +67,10 @@ jobs:
         run: "python -u -m pip install --upgrade pip && pip install semver"
 
       - name: "Set VSCODE_LTEX_VERSION"
-        run: "echo \"VSCODE_LTEX_VERSION=$(python -u -c \"import datetime; import json; version = json.load(open('package.json', 'r'))['version']; print('{}.nightly.{}'.format((version[:-8] if version.endswith('.develop') else version), datetime.datetime.today().strftime('%Y-%m-%d')), end='')\")\" >> $GITHUB_ENV"
+        run: 'echo "VSCODE_LTEX_VERSION=$(python -u -c "import datetime; import json; version = json.load(open(''package.json'', ''r''))[''version'']; print(''{}.nightly.{}''.format((version[:-8] if version.endswith(''.develop'') else version), datetime.datetime.today().strftime(''%Y-%m-%d'')), end='''')")" >> $GITHUB_ENV'
 
       - name: "Check VSCODE_LTEX_VERSION"
-        run: "if [[ -z \"$VSCODE_LTEX_VERSION\" ]]; then echo 'Error: VSCODE_LTEX_VERSION not set!'; (exit 1); fi; echo \"VSCODE_LTEX_VERSION set to '$VSCODE_LTEX_VERSION'\""
+        run: 'if [[ -z "$VSCODE_LTEX_VERSION" ]]; then echo ''Error: VSCODE_LTEX_VERSION not set!''; (exit 1); fi; echo "VSCODE_LTEX_VERSION set to ''$VSCODE_LTEX_VERSION''"'
 
       - name: "Bump Version"
         run: "python -u -c \"import json; file = open('package.json', 'r+'); json_ = json.loads(file.read()); json_['version'] = '${{ env.VSCODE_LTEX_VERSION }}'; file.seek(0); file.truncate(); file.write(json.dumps(json_, indent=2) + '\\n')\""

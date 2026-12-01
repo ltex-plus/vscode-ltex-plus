@@ -1,4 +1,7 @@
 {
+	"formatter": {
+		"lineEnding": "auto"
+	},
 	"linter": {
 		"rules": {
 			"suspicious": {
@@ -14,6 +17,14 @@
 		}
 	},
 	"files": {
-		"includes": ["**", "!!**/out", "!!**/dist", "!!**/img"]
+		"includes": [
+			"**",
+			"!!**/out",
+			"!!**/dist",
+			"!!**/img",
+			"!!lib",
+			"!!tmp-*",
+			"!!**/*.md"
+		]
 	}
 }

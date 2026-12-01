@@ -60,7 +60,7 @@ jobs:
 
       - name: "Start X Virtual Frame Buffer"
         if: "${{ startsWith(matrix.os, 'ubuntu-') }}"
-        run: "echo \"DISPLAY=:99.0\" >> $GITHUB_ENV && Xvfb :99 -screen 0 1024x768x24 > /dev/null 2>&1 &"
+        run: 'echo "DISPLAY=:99.0" >> $GITHUB_ENV && Xvfb :99 -screen 0 1024x768x24 > /dev/null 2>&1 &'
 
       - name: "Build Package with vsce"
         run: "vsce package"
@@ -108,7 +108,7 @@ jobs:
         run: "python -u -m pip install --upgrade pip && pip install jsonschema xmlschema"
 
       - name: "Validate changelog.xml"
-        run: "python -u -c 'import xmlschema; xmlschema.XMLSchema(\"schemas/changes-1.0.0.xsd\").validate(\"changelog.xml\")'"
+        run: 'python -u -c ''import xmlschema; xmlschema.XMLSchema("schemas/changes-1.0.0.xsd").validate("changelog.xml")'''
 
       - name: "Validate JSON files"
         run: "python -u tools/validateJsonFiles.py"
@@ -149,16 +149,16 @@ jobs:
         run: "python -u -m pip install --upgrade pip && pip install semver"
 
       - name: "Set VSCODE_LTEX_VERSION"
-        run: "echo \"VSCODE_LTEX_VERSION=$(python -u -c \"import json; print(json.load(open('package.json', 'r'))['version'], end='')\")\" >> $GITHUB_ENV"
+        run: 'echo "VSCODE_LTEX_VERSION=$(python -u -c "import json; print(json.load(open(''package.json'', ''r''))[''version''], end='''')")" >> $GITHUB_ENV'
 
       - name: "Check VSCODE_LTEX_VERSION"
-        run: "if [[ -z \"$VSCODE_LTEX_VERSION\" ]]; then echo 'Error: VSCODE_LTEX_VERSION not set!'; (exit 1); fi; echo \"VSCODE_LTEX_VERSION set to '$VSCODE_LTEX_VERSION'\""
+        run: 'if [[ -z "$VSCODE_LTEX_VERSION" ]]; then echo ''Error: VSCODE_LTEX_VERSION not set!''; (exit 1); fi; echo "VSCODE_LTEX_VERSION set to ''$VSCODE_LTEX_VERSION''"'
 
       - name: "Set VSCODE_LTEX_IS_PRERELEASE"
-        run: "if [[ -z \"$VSCODE_LTEX_VERSION\" ]]; then echo 'Error: VSCODE_LTEX_VERSION not set!'; (exit 1); fi; echo \"VSCODE_LTEX_IS_PRERELEASE=$(python -u -c \"import semver; print('true' if semver.VersionInfo.parse('$VSCODE_LTEX_VERSION').prerelease is not None else 'false', end='')\")\" >> $GITHUB_ENV"
+        run: 'if [[ -z "$VSCODE_LTEX_VERSION" ]]; then echo ''Error: VSCODE_LTEX_VERSION not set!''; (exit 1); fi; echo "VSCODE_LTEX_IS_PRERELEASE=$(python -u -c "import semver; print(''true'' if semver.VersionInfo.parse(''$VSCODE_LTEX_VERSION'').prerelease is not None else ''false'', end='''')")" >> $GITHUB_ENV'
 
       - name: "Check VSCODE_LTEX_IS_PRERELEASE"
-        run: "if [[ -z \"$VSCODE_LTEX_IS_PRERELEASE\" ]]; then echo 'Error: VSCODE_LTEX_IS_PRERELEASE not set!'; (exit 1); fi; echo \"VSCODE_LTEX_IS_PRERELEASE set to '$VSCODE_LTEX_IS_PRERELEASE'\""
+        run: 'if [[ -z "$VSCODE_LTEX_IS_PRERELEASE" ]]; then echo ''Error: VSCODE_LTEX_IS_PRERELEASE not set!''; (exit 1); fi; echo "VSCODE_LTEX_IS_PRERELEASE set to ''$VSCODE_LTEX_IS_PRERELEASE''"'
 
       - name: "Write release notes"
         # Write the notes to a file and feed gh via --notes-file. Passing the
@@ -243,31 +243,31 @@ jobs:
         run: "python -u -m pip install --upgrade pip && pip install semver"
 
       - name: "Set VSCODE_LTEX_VERSION"
-        run: "echo \"VSCODE_LTEX_VERSION=$(python -u -c \"import json; print(json.load(open('package.json', 'r'))['version'], end='')\")\" >> $GITHUB_ENV"
+        run: 'echo "VSCODE_LTEX_VERSION=$(python -u -c "import json; print(json.load(open(''package.json'', ''r''))[''version''], end='''')")" >> $GITHUB_ENV'
 
       - name: "Check VSCODE_LTEX_VERSION"
-        run: "if [[ -z \"$VSCODE_LTEX_VERSION\" ]]; then echo 'Error: VSCODE_LTEX_VERSION not set!'; (exit 1); fi; echo \"VSCODE_LTEX_VERSION set to '$VSCODE_LTEX_VERSION'\""
+        run: 'if [[ -z "$VSCODE_LTEX_VERSION" ]]; then echo ''Error: VSCODE_LTEX_VERSION not set!''; (exit 1); fi; echo "VSCODE_LTEX_VERSION set to ''$VSCODE_LTEX_VERSION''"'
 
       - name: "Set VSCODE_LTEX_IS_PRERELEASE"
-        run: "if [[ -z \"$VSCODE_LTEX_VERSION\" ]]; then echo 'Error: VSCODE_LTEX_VERSION not set!'; (exit 1); fi; echo \"VSCODE_LTEX_IS_PRERELEASE=$(python -u -c \"import semver; print('true' if semver.VersionInfo.parse('$VSCODE_LTEX_VERSION').prerelease is not None else 'false', end='')\")\" >> $GITHUB_ENV"
+        run: 'if [[ -z "$VSCODE_LTEX_VERSION" ]]; then echo ''Error: VSCODE_LTEX_VERSION not set!''; (exit 1); fi; echo "VSCODE_LTEX_IS_PRERELEASE=$(python -u -c "import semver; print(''true'' if semver.VersionInfo.parse(''$VSCODE_LTEX_VERSION'').prerelease is not None else ''false'', end='''')")" >> $GITHUB_ENV'
 
       - name: "Check VSCODE_LTEX_IS_PRERELEASE"
-        run: "if [[ -z \"$VSCODE_LTEX_IS_PRERELEASE\" ]]; then echo 'Error: VSCODE_LTEX_IS_PRERELEASE not set!'; (exit 1); fi; echo \"VSCODE_LTEX_IS_PRERELEASE set to '$VSCODE_LTEX_IS_PRERELEASE'\""
+        run: 'if [[ -z "$VSCODE_LTEX_IS_PRERELEASE" ]]; then echo ''Error: VSCODE_LTEX_IS_PRERELEASE not set!''; (exit 1); fi; echo "VSCODE_LTEX_IS_PRERELEASE set to ''$VSCODE_LTEX_IS_PRERELEASE''"'
 
       - name: "Download the Reviewed VSIX from the Release"
         if: "${{ env.VSCODE_LTEX_IS_PRERELEASE == 'false' }}"
         env:
           GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
-        run: "gh release download \"${{ github.event.release.tag_name }}\" --repo \"${{ github.repository }}\" --pattern \"vscode-ltex-plus-$VSCODE_LTEX_VERSION.vsix\""
+        run: 'gh release download "${{ github.event.release.tag_name }}" --repo "${{ github.repository }}" --pattern "vscode-ltex-plus-$VSCODE_LTEX_VERSION.vsix"'
 
       - name: "Publish Package on VS Marketplace"
         if: "${{ env.VSCODE_LTEX_IS_PRERELEASE == 'false' }}"
         env:
           VSCODE_LTEX_VSCE_TOKEN: "${{ secrets.VSCODE_LTEX_VSCE_TOKEN }}"
-        run: "vsce publish -p \"$VSCODE_LTEX_VSCE_TOKEN\" --packagePath \"vscode-ltex-plus-$VSCODE_LTEX_VERSION.vsix\""
+        run: 'vsce publish -p "$VSCODE_LTEX_VSCE_TOKEN" --packagePath "vscode-ltex-plus-$VSCODE_LTEX_VERSION.vsix"'
 
       - name: "Publish Package on Open VSX"
         if: "${{ env.VSCODE_LTEX_IS_PRERELEASE == 'false' }}"
         env:
           VSCODE_LTEX_OVSX_TOKEN: "${{ secrets.VSCODE_LTEX_OVSX_TOKEN }}"
-        run: "ovsx publish \"vscode-ltex-plus-$VSCODE_LTEX_VERSION.vsix\" -p \"$VSCODE_LTEX_OVSX_TOKEN\""
+        run: 'ovsx publish "vscode-ltex-plus-$VSCODE_LTEX_VERSION.vsix" -p "$VSCODE_LTEX_OVSX_TOKEN"'
