@@ -3290,7 +3290,7 @@
 		"ts-loader": "9.6.2",
 		"typescript": "6.0.3",
 		"webpack": "5.113.0",
-		"webpack-cli": "7.2.3"
+		"webpack-cli": "7.3.1"
 	},
 	"dependencies": {
 		"extract-zip": "2.0.1",
