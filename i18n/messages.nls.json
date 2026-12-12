@@ -73,6 +73,7 @@
 	"movingTo": "Moving '{0}' to '{1}'...",
 	"na": "n/a",
 	"noEditorOpenToCheckDocument": "No editor open to check a document.",
+	"noWorkspaceFolderForExternalFile": "Skipping the external setting file '{0}': no workspace folder contains the document.",
 	"offlineInstructions": "Offline instructions",
 	"processId": "- Process ID: {0}",
 	"readExternalSettingFile": "Read external setting file '{0}'.",
