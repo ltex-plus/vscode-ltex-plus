@@ -13,6 +13,7 @@ import pathlib
 import re
 import subprocess
 import sys
+import time
 import traceback
 from typing import Any, Optional, Tuple
 import urllib.parse
@@ -48,6 +49,8 @@ organization, repository = "ltex-plus", "vscode-ltex-plus"
 
 
 
+RETRY_WAIT_SECONDS = [5, 15, 30]
+
 def requestFromGitHub(url: str, decodeAsJson: bool = True,
       method: Optional[str] = None, data: Optional[str] = None) -> Any:
   headers = {}
@@ -58,12 +61,26 @@ def requestFromGitHub(url: str, decodeAsJson: bool = True,
   apiRequest = urllib.request.Request(url, headers=headers,
       data=(None if data is None else data.encode()), method=method)
 
-  try:
-    with urllib.request.urlopen(apiRequest) as f: response = f.read()
-  except urllib.error.HTTPError as e:
-    traceback.print_exc()
-    print("Response body: \"{!r}\"".format(e.read()))
-    sys.exit(1)
+  # GitHub sometimes refuses requests when its servers are overloaded, with HTTP 429 and a
+  # message such as "haproxy queue timeout", or with a 5xx status. Such a refusal passes, so a
+  # request that only reads is repeated after waiting, longer each time. A request that changes
+  # something, such as creating a release, is not repeated, in case GitHub carried it out.
+  isRead: bool = (method is None) or (method == "GET")
+  retryWaitSeconds: list = (RETRY_WAIT_SECONDS if isRead else [])
+
+  for waitSeconds in retryWaitSeconds + [None]:
+    try:
+      with urllib.request.urlopen(apiRequest) as f: response = f.read()
+      break
+    except urllib.error.HTTPError as e:
+      if (waitSeconds is not None) and ((e.code == 429) or (e.code >= 500)):
+        print(f"GitHub answered {url} with HTTP {e.code}, retrying in {waitSeconds} s")
+        time.sleep(waitSeconds)
+        continue
+
+      traceback.print_exc()
+      print("Response body: \"{!r}\"".format(e.read()))
+      sys.exit(1)
 
   if decodeAsJson: response = json.loads(response)
   return response
