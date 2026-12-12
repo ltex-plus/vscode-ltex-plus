@@ -15,6 +15,9 @@
   <body>
     <release version="16.1.0" date="upcoming">
       <action type="add" due-to="Andrea Alberti (@alberti42)">
+        Declare the setting `ltex.dollarMath`, which ltex-ls-plus reads since 19.0.1: with `false` for a language, such as `{"mdx": false}`, `$…$` and `$$…$$` are not recognized as math in documents of that language, and dollars are checked as text. It applies to `markdown`, `mdx`, `quarto`, `rmd` and `org`.
+      </action>
+      <action type="add" due-to="Andrea Alberti (@alberti42)">
         Declare the settings `ltex.preferredVariants`, `ltex.languageToolHttpServerOfflineFallback` and `ltex.languageToolHttpServerTimeoutSeconds`, which ltex-ls-plus reads since 18.7.0 and 19.0.0. They now appear in the settings UI with a description, and VS Code no longer reports them as unknown settings.
       </action>
     </release>

@@ -2605,6 +2605,35 @@
 						}
 					]
 				},
+				"ltex.dollarMath": {
+					"type": "object",
+					"scope": "resource",
+					"default": {},
+					"properties": {
+						"markdown": {
+							"type": "boolean"
+						},
+						"mdx": {
+							"type": "boolean"
+						},
+						"quarto": {
+							"type": "boolean"
+						},
+						"rmd": {
+							"type": "boolean"
+						},
+						"org": {
+							"type": "boolean"
+						}
+					},
+					"additionalProperties": false,
+					"markdownDescription": "%ltex.i18n.configuration.ltex.dollarMath.markdownDescription%",
+					"examples": [
+						{
+							"mdx": false
+						}
+					]
+				},
 				"ltex.configurationTarget": {
 					"type": "object",
 					"scope": "resource",
