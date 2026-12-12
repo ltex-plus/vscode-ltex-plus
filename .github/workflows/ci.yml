@@ -112,6 +112,8 @@ jobs:
 
       - name: "Validate JSON files"
         run: "python -u tools/validateJsonFiles.py"
+        env:
+          LTEX_GITHUB_OAUTH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
 
   deployForVsCode:
     name: "CI - Deploy for VS Code Job"
