@@ -281,6 +281,8 @@ export default class ExternalFileManager {
 
 		const languages: string[] = language != null ? [language] : this._languages;
 		const externalFiles: LanguageSpecificExternalFiles = {};
+		const workspaceFolderPath: string | null =
+			ExternalFileManager.getWorkspaceFolderPath(uri);
 
 		for (const curLanguage of languages) {
 			externalFiles[curLanguage] = [];
@@ -289,11 +291,28 @@ export default class ExternalFileManager {
 				for (const entry of settingValue[curLanguage]) {
 					if (!entry.startsWith(":")) continue;
 					const originalFilePath: string = entry.substr(1);
-					let filePath: string =
-						ExternalFileManager.normalizePath(originalFilePath);
+					const pathInWorkspaceFolder: string | null =
+						ExternalFileManager.removeWorkspaceFolderVariable(originalFilePath);
+					let filePath: string;
 
-					if (!Path.isAbsolute(filePath) && defaultDirPath != null) {
-						filePath = Path.resolve(defaultDirPath, filePath);
+					if (pathInWorkspaceFolder != null) {
+						// A document that no workspace folder contains, such as an
+						// unsaved one, has no file here; the quick fixes then write to the
+						// next file listed.
+						if (workspaceFolderPath == null) {
+							Logger.log(
+								i18n("noWorkspaceFolderForExternalFile", originalFilePath),
+							);
+							continue;
+						}
+
+						filePath = Path.resolve(workspaceFolderPath, pathInWorkspaceFolder);
+					} else {
+						filePath = ExternalFileManager.normalizePath(originalFilePath);
+
+						if (!Path.isAbsolute(filePath) && defaultDirPath != null) {
+							filePath = Path.resolve(defaultDirPath, filePath);
+						}
 					}
 
 					externalFiles[curLanguage].push({
@@ -348,6 +367,32 @@ export default class ExternalFileManager {
 		);
 		if (workspaceFolderDirUri.scheme !== "file") return null;
 		return Path.resolve(workspaceFolderDirUri.fsPath, ".vscode");
+	}
+
+	// The workspace folder that contains the document, or null if none does or it
+	// is not a local folder. "${workspaceFolder}" in an external file stands for
+	// it.
+	private static getWorkspaceFolderPath(uri: Code.Uri): string | null {
+		const workspaceFolder: Code.WorkspaceFolder | undefined | null =
+			Code.workspace.getWorkspaceFolder(ExternalFileManager.preprocessUri(uri));
+		if (workspaceFolder == null) return null;
+		const workspaceFolderUri: Code.Uri = ExternalFileManager.postprocessUri(
+			workspaceFolder.uri,
+		);
+		if (workspaceFolderUri.scheme !== "file") return null;
+		return Path.resolve(workspaceFolderUri.fsPath);
+	}
+
+	// The rest of the path after a leading "${workspaceFolder}" and the separators
+	// after it, or null if the path does not start with the variable. A name that
+	// only begins with the variable, such as "${workspaceFolder}x", is not one.
+	// ltex-ls-plus resolves the variable in the same way when it reads external
+	// files itself (ltex.externalFiles.managedByEditor set to false).
+	public static removeWorkspaceFolderVariable(path: string): string | null {
+		const match: RegExpMatchArray | null = path.match(
+			/^\$\{workspaceFolder\}(?:$|[/\\]+)/,
+		);
+		return match != null ? path.substr(match[0].length) : null;
 	}
 
 	private static normalizePath(path: string): string {
