@@ -14,6 +14,12 @@
   </properties>
   <body>
     <release version="16.1.0" date="upcoming">
+      <action type="add" due-to="Andrea Alberti (@alberti42)">
+        Declare the setting `ltex.labels.disabledRules`, added in ltex-plus/ltex-ls-plus#243: per language and in the format of `ltex.disabledRules`, the rules not applied to the text inside formulas, such as `\text{…}` in LaTeX math. For a language it does not list, the rules not applied are `UPPERCASE_SENTENCE_START` and the LanguageTool Premium rules `QB_NEW_*` and `AI_*`.
+      </action>
+      <action type="update" due-to="Andrea Alberti (@alberti42)">
+        Describe `*` in entries of `ltex.disabledRules`, added in ltex-plus/ltex-ls-plus#242, where it stands for any run of characters: `QB_NEW_*_PUNCTUATION_*` disables every rule whose ID starts with `QB_NEW_` and contains `_PUNCTUATION_` after that.
+      </action>
       <action type="add" issue="ltex-plus/ltex-ls-plus#232" due-to="Andrea Alberti (@alberti42)">
         Add `${workspaceFolder}` to the path of a `:`-prefixed external setting file in `ltex.dictionary`, `ltex.disabledRules`, `ltex.enabledRules` and `ltex.hiddenFalsePositives`. It stands for the workspace folder that contains the document, so one entry in the user settings, such as `:${workspaceFolder}/.ltex/dictionary.en-US.txt`, reaches a file that each project keeps. ltex-ls-plus resolves the variable in the same way when it reads external files itself (`ltex.externalFiles.managedByEditor` set to `false`), as other editors do, so the same entry reaches the same file there. For a document that no workspace folder contains, such as an unsaved one, the entry is skipped, and the quick fixes write to the next file listed. Other paths keep their meaning: a relative path is still resolved against a `.vscode` directory, or against the extension's global storage for the user settings, as described in [External Setting Files](https://ltex-plus.github.io/ltex-plus/vscode-ltex-plus/setting-scopes-files.html#external-setting-files).
       </action>

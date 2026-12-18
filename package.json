@@ -1439,6 +1439,93 @@
 						}
 					]
 				},
+				"ltex.labels.disabledRules": {
+					"type": "object",
+					"scope": "resource",
+					"default": {},
+					"propertyNames": {
+						"type": "string",
+						"enum": [
+							"ar",
+							"ast-ES",
+							"be-BY",
+							"br-FR",
+							"ca-ES",
+							"ca-ES-balear",
+							"ca-ES-valencia",
+							"crh-UA",
+							"da-DK",
+							"de",
+							"de-AT",
+							"de-CH",
+							"de-DE",
+							"de-DE-x-simple-language",
+							"de-DE-x-simple-language-DE",
+							"de-LU",
+							"el-GR",
+							"en",
+							"en-AU",
+							"en-CA",
+							"en-GB",
+							"en-NZ",
+							"en-US",
+							"en-ZA",
+							"eo",
+							"es",
+							"es-AR",
+							"es-ES",
+							"fa",
+							"fa-IR",
+							"fr",
+							"fr-BE",
+							"fr-CA",
+							"fr-CH",
+							"fr-FR",
+							"ga-IE",
+							"gl-ES",
+							"it",
+							"it-IT",
+							"ja-JP",
+							"km-KH",
+							"nb",
+							"nl",
+							"nl-BE",
+							"nl-NL",
+							"no",
+							"pl-PL",
+							"pt",
+							"pt-AO",
+							"pt-BR",
+							"pt-MZ",
+							"pt-PT",
+							"ro-RO",
+							"ru-RU",
+							"sk-SK",
+							"sl-SI",
+							"sv",
+							"sv-SE",
+							"ta-IN",
+							"tl-PH",
+							"uk-UA",
+							"zh-CN"
+						]
+					},
+					"additionalProperties": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"markdownDescription": "%ltex.i18n.configuration.ltex.labels.disabledRules.markdownDescription%",
+					"examples": [
+						{
+							"en-US": [
+								"UPPERCASE_SENTENCE_START",
+								"QB_NEW_*"
+							]
+						}
+					]
+				},
 				"ltex.enabledRules": {
 					"type": "object",
 					"scope": "application",
