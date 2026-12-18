@@ -14,6 +14,12 @@
   </properties>
   <body>
     <release version="16.1.0" date="upcoming">
+      <action type="add" due-to="Andrea Alberti (@alberti42)">
+        Declare the setting `ltex.labels.disabledRules`, added in ltex-plus/ltex-ls-plus#243: per language and in the format of `ltex.disabledRules`, the rules not applied to the text inside formulas, such as `\text{…}` in LaTeX math. For a language it does not list, the rules not applied are `UPPERCASE_SENTENCE_START` and the LanguageTool Premium rules `QB_NEW_*` and `AI_*`.
+      </action>
+      <action type="update" due-to="Andrea Alberti (@alberti42)">
+        Describe `*` in entries of `ltex.disabledRules`, added in ltex-plus/ltex-ls-plus#242, where it stands for any run of characters: `QB_NEW_*_PUNCTUATION_*` disables every rule whose ID starts with `QB_NEW_` and contains `_PUNCTUATION_` after that.
+      </action>
       <action type="fix" due-to="Randolf Scholz (@randolf-scholz)">
         Reduce the CPU usage of the extension with a large `ltex.dictionary`. The extension sorts the dictionary each time ltex-ls-plus asks for the settings, that is, on every check. Sorting is now many times faster, and the order of the entries does not change.
       </action>

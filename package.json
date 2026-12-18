@@ -1439,6 +1439,462 @@
 						}
 					]
 				},
+				"ltex.labels.disabledRules": {
+					"type": "object",
+					"scope": "resource",
+					"default": {},
+					"propertyNames": {
+						"type": "string",
+						"enum": [
+							"ar",
+							"ast-ES",
+							"be-BY",
+							"br-FR",
+							"ca-ES",
+							"ca-ES-balear",
+							"ca-ES-valencia",
+							"crh-UA",
+							"da-DK",
+							"de",
+							"de-AT",
+							"de-CH",
+							"de-DE",
+							"de-DE-x-simple-language",
+							"de-DE-x-simple-language-DE",
+							"de-LU",
+							"el-GR",
+							"en",
+							"en-AU",
+							"en-CA",
+							"en-GB",
+							"en-NZ",
+							"en-US",
+							"en-ZA",
+							"eo",
+							"es",
+							"es-AR",
+							"es-ES",
+							"fa",
+							"fa-IR",
+							"fr",
+							"fr-BE",
+							"fr-CA",
+							"fr-CH",
+							"fr-FR",
+							"ga-IE",
+							"gl-ES",
+							"it",
+							"it-IT",
+							"ja-JP",
+							"km-KH",
+							"nb",
+							"nl",
+							"nl-BE",
+							"nl-NL",
+							"no",
+							"pl-PL",
+							"pt",
+							"pt-AO",
+							"pt-BR",
+							"pt-MZ",
+							"pt-PT",
+							"ro-RO",
+							"ru-RU",
+							"sk-SK",
+							"sl-SI",
+							"sv",
+							"sv-SE",
+							"ta-IN",
+							"tl-PH",
+							"uk-UA",
+							"zh-CN"
+						]
+					},
+					"properties": {
+						"ar": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"ast-ES": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"be-BY": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"br-FR": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"ca-ES": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"ca-ES-balear": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"ca-ES-valencia": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"crh-UA": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"da-DK": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"de": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"de-AT": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"de-CH": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"de-DE": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"de-DE-x-simple-language": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"de-DE-x-simple-language-DE": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"de-LU": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"el-GR": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"en": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"en-AU": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"en-CA": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"en-GB": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"en-NZ": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"en-US": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"en-ZA": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"eo": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"es": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"es-AR": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"es-ES": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"fa": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"fa-IR": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"fr": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"fr-BE": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"fr-CA": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"fr-CH": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"fr-FR": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"ga-IE": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"gl-ES": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"it": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"it-IT": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"ja-JP": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"km-KH": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"nb": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"nl": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"nl-BE": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"nl-NL": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"no": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"pl-PL": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"pt": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"pt-AO": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"pt-BR": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"pt-MZ": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"pt-PT": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"ro-RO": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"ru-RU": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"sk-SK": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"sl-SI": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"sv": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"sv-SE": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"ta-IN": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"tl-PH": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"uk-UA": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"zh-CN": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						}
+					},
+					"additionalProperties": false,
+					"markdownDescription": "%ltex.i18n.configuration.ltex.labels.disabledRules.markdownDescription%",
+					"examples": [
+						{
+							"en-US": [
+								"UPPERCASE_SENTENCE_START",
+								"QB_NEW_*"
+							]
+						}
+					]
+				},
 				"ltex.enabledRules": {
 					"type": "object",
 					"scope": "application",

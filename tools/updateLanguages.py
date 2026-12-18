@@ -140,6 +140,21 @@ def updatePackageJson(ltLanguageShortCodes: Sequence[str]) -> None:
           for languageShortCode in ltLanguageShortCodes
         }
 
+  # Same languages as ltex.disabledRules, without a description for each language.
+  settings["ltex.labels.disabledRules"]["propertyNames"] = {
+        "type": "string",
+        "enum": ltLanguageShortCodes,
+      }
+  settings["ltex.labels.disabledRules"]["properties"] = {
+        languageShortCode: {
+          "type" : "array",
+          "items" : {
+            "type" : "string",
+          },
+        }
+        for languageShortCode in ltLanguageShortCodes
+      }
+
   with open(packageJsonPath, "w") as f:
     json.dump(packageJson, f, indent='	', ensure_ascii=False)
     f.write("\n")
