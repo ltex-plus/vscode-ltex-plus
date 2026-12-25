@@ -25,6 +25,13 @@ type ConfigurationResultItem = {
 };
 
 export default class WorkspaceConfigurationRequestHandler {
+	// Reusing one collator is much faster than calling localeCompare with options
+	// for every pair of entries, and the order is the same.
+	private static readonly _collator: Intl.Collator = new Intl.Collator(
+		undefined,
+		{ sensitivity: "base" },
+	);
+
 	private _externalFileManager: ExternalFileManager;
 
 	public constructor(externalFileManager: ExternalFileManager) {
@@ -126,9 +133,7 @@ export default class WorkspaceConfigurationRequestHandler {
 		const result: string[] = [];
 		for (const entry of negativeSet) result.push(`-${entry}`);
 		for (const entry of positiveSet) result.push(entry);
-		result.sort((a: string, b: string) =>
-			a.localeCompare(b, undefined, { sensitivity: "base" }),
-		);
+		result.sort(WorkspaceConfigurationRequestHandler._collator.compare);
 
 		return result;
 	}
